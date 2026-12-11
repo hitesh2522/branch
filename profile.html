@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8f0fe;
+            text-align: center;
+        }
+
+        .profile {
+            background: white;
+            width: 350px;
+            margin: 100px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 85%;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile">
+
+    <h2>My Profile</h2>
+
+    <h3>User Information</h3>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="phone" placeholder="Mobile Number">
+
+    <br>
+
+    <button onclick="saveProfile()">Save Profile</button>
+
+    <button onclick="goDashboard()">Dashboard</button>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+if (!localStorage.getItem("username")) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("username").value =
+localStorage.getItem("username");
+
+document.getElementById("email").value =
+localStorage.getItem("email") || "";
+
+document.getElementById("phone").value =
+localStorage.getItem("phone") || "";
+
+function saveProfile() {
+
+    localStorage.setItem("username",
+    document.getElementById("username").value);
+
+    localStorage.setItem("email",
+    document.getElementById("email").value);
+
+    localStorage.setItem("phone",
+    document.getElementById("phone").value);
+
+    document.getElementById("message").innerHTML =
+    "Profile Updated Successfully!";
+}
+
+function goDashboard() {
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

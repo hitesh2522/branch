@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f1f5f9;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #172554;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #2563eb;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 15px;
+            display: inline-block;
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>My Website</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">My Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+
+    <h1>Dashboard</h1>
+
+    <h2>Welcome, <span id="name"></span>!</h2>
+
+    <div class="card">
+        <h3>Dashboard</h3>
+        <p>Welcome to your dashboard.</p>
+    </div>
+
+    <div class="card">
+        <h3>My Profile</h3>
+        <p>View your personal details.</p>
+        <a href="profile.html">View Profile</a>
+    </div>
+
+</div>
+
+<script>
+if (!localStorage.getItem("username")) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("name").innerHTML =
+localStorage.getItem("username");
+
+function logout() {
+    localStorage.removeItem("username");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
